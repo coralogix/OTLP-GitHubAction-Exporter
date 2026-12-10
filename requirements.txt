@@ -1,8 +1,12 @@
-opentelemetry.api
-opentelemetry.sdk>=1.43.0
-opentelemetry.exporter.otlp.proto.grpc
-opentelemetry.exporter.otlp.proto.http
-opentelemetry.instrumentation.logging
+# OpenTelemetry packages must stay pinned together: the exporter imports private
+# modules (e.g. opentelemetry.sdk._logs) that are removed in newer SDK releases
+# (LoggingHandler was dropped from the SDK in 1.46.0). Because the action image is
+# rebuilt on every run, unpinned deps break existing release tags.
+opentelemetry-api==1.45.3
+opentelemetry-sdk==1.45.3
+opentelemetry-exporter-otlp-proto-grpc==1.45.3
+opentelemetry-exporter-otlp-proto-http==1.45.3
+opentelemetry-instrumentation-logging==0.66b3
 pyrfc3339
 ghapi>=2.0.0,<3.0.0
 requests

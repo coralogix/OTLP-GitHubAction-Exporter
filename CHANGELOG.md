@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+* [fix] Pin all OpenTelemetry dependencies (`1.45.3` / `0.66b3`). The unpinned `opentelemetry.sdk>=1.43.0` resolved to 1.46.x at image build time, which removed `LoggingHandler` from `opentelemetry.sdk._logs` and crashed the action at startup
+
 ## 3.4.0 (2026-07-09)
 
 * [feat] Upgrade to ghapi 2.x using sync client mode ([#9](https://github.com/coralogix/OTLP-GitHubAction-Exporter/pull/9), thanks @g-sponda)
